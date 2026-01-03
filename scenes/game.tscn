@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://3sih5tl3ohhr"]
+
+[ext_resource type="Script" uid="uid://x2w1xq3i241a" path="res://scenes/game.gd" id="1_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://bgq44dfm6bp7" path="res://scenes/beach.tscn" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://b8o2cf4rx43ge" path="res://scenes/desk.tscn" id="3_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://6cuv1prly5mv" path="res://scenes/school.tscn" id="4_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://c2piwjgch18ei" path="res://scenes/train.tscn" id="5_iywne"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_lnu2h")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 2653.0
+offset_bottom = 1563.0
+
+[node name="Camera2D" type="Camera2D" parent="."]
+anchor_mode = 0
+
+[node name="Beach" parent="." instance=ExtResource("1_uwrxv")]
+
+[node name="Desk" parent="." instance=ExtResource("3_lbhrr")]
+position = Vector2(1384, 3)
+
+[node name="School" parent="." instance=ExtResource("4_lbhrr")]
+position = Vector2(1375, 840)
+
+[node name="Train" parent="." instance=ExtResource("5_iywne")]
+position = Vector2(0, 847)

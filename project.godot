@@ -1,0 +1,33 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Beansjam Until I Win"
+run/main_scene="uid://6r5bd0qctr8s"
+config/features=PackedStringArray("4.4", "Mobile")
+config/icon="res://icon.svg"
+
+[autoload]
+
+UIEvents="*res://helpers/ui_events.gd"
+GameEvents="*res://helpers/game_events.gd"
+Sounds="*res://helpers/sounds.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+mouse_cursor/custom_image="uid://dwwttx2i6qxrm"
+
+[rendering]
+
+renderer/rendering_method="mobile"

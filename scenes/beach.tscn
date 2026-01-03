@@ -1,0 +1,109 @@
+[gd_scene load_steps=11 format=3 uid="uid://bgq44dfm6bp7"]
+
+[ext_resource type="Script" uid="uid://dlg0rxiyg18q6" path="res://scenes/beach.gd" id="1_43n2k"]
+[ext_resource type="Script" uid="uid://dn0xph2pnxmu7" path="res://scripts/hover_hitbox.gd" id="2_64oux"]
+[ext_resource type="Texture2D" uid="uid://nwenbypb4fc3" path="res://assets/beach/4GewinntStrand-3-coin-less.png" id="2_psis8"]
+[ext_resource type="Texture2D" uid="uid://cbmf3d2waw12s" path="res://assets/beach/coin-lying.png" id="4_ryqoc"]
+[ext_resource type="Texture2D" uid="uid://kjqakto651yu" path="res://assets/beach/4-gewinnt-front.png" id="5_e40yw"]
+[ext_resource type="Texture2D" uid="uid://j448ird4lfir" path="res://assets/beach/yellow-coin.png" id="6_ryqoc"]
+[ext_resource type="Script" uid="uid://b3mtt1djh7v0v" path="res://scripts/coin_in_hand.gd" id="7_3t5gu"]
+[ext_resource type="Texture2D" uid="uid://d0hxm0mnpc2o" path="res://assets/beach/4-gewinnt-raster.png" id="8_ryqoc"]
+[ext_resource type="Texture2D" uid="uid://cgevlfc20s0tj" path="res://assets/beach/minesweeper-bomb.png" id="9_e40yw"]
+[ext_resource type="Texture2D" uid="uid://dwk1m4v4kf6fj" path="res://assets/beach/flagge.png" id="10_b35ig"]
+
+[node name="Beach" type="Node2D"]
+script = ExtResource("1_43n2k")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("2_psis8")
+centered = false
+
+[node name="CoinsHitbox" type="ColorRect" parent="."]
+offset_left = 419.0
+offset_top = 567.0
+offset_right = 864.0
+offset_bottom = 645.0
+rotation = -0.261799
+color = Color(1, 1, 1, 0)
+script = ExtResource("2_64oux")
+
+[node name="Coin1" type="Sprite2D" parent="."]
+position = Vector2(670, 532)
+texture = ExtResource("4_ryqoc")
+
+[node name="Coin2" type="Sprite2D" parent="."]
+position = Vector2(837, 494)
+rotation = 0.0194138
+texture = ExtResource("4_ryqoc")
+
+[node name="Coin3" type="Sprite2D" parent="."]
+position = Vector2(529, 583)
+texture = ExtResource("4_ryqoc")
+
+[node name="Front" type="Sprite2D" parent="."]
+position = Vector2(708, 569)
+texture = ExtResource("5_e40yw")
+
+[node name="CoinInHand" type="Sprite2D" parent="."]
+visible = false
+z_index = 1
+position = Vector2(271, 100)
+texture = ExtResource("6_ryqoc")
+script = ExtResource("7_3t5gu")
+displayed_offset = Vector2(-5, -10)
+
+[node name="PlacingHitbox" type="ColorRect" parent="."]
+offset_left = 336.0
+offset_top = 120.0
+offset_right = 426.0
+offset_bottom = 198.0
+rotation = -0.227171
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+script = ExtResource("2_64oux")
+
+[node name="CoinPlaced1" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(402, 347.5)
+scale = Vector2(1.14815, 0.916667)
+texture = ExtResource("6_ryqoc")
+
+[node name="CoinPlaced2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(401, 288.5)
+scale = Vector2(1.14815, 0.916667)
+texture = ExtResource("6_ryqoc")
+
+[node name="CoinPlaced3" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(400, 227.5)
+scale = Vector2(1.14815, 0.916667)
+texture = ExtResource("6_ryqoc")
+
+[node name="GameGrid" type="Sprite2D" parent="."]
+position = Vector2(551, 369)
+texture = ExtResource("8_ryqoc")
+
+[node name="Bomb" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(58, 60)
+texture = ExtResource("9_e40yw")
+
+[node name="BombHitbox" type="ColorRect" parent="Bomb"]
+offset_left = -41.0
+offset_top = -37.0
+offset_right = 33.0
+offset_bottom = 37.0
+color = Color(1, 1, 1, 0)
+script = ExtResource("2_64oux")
+
+[node name="Flag" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(68, 26)
+rotation = -0.0879896
+scale = Vector2(1.25916, 1.25916)
+texture = ExtResource("10_b35ig")
+
+[connection signal="gui_input" from="CoinsHitbox" to="." method="_on_coins_hitbox_gui_input"]
+[connection signal="gui_input" from="PlacingHitbox" to="." method="_on_placing_hitbox_gui_input"]
+[connection signal="gui_input" from="Bomb/BombHitbox" to="." method="_on_bomb_hitbox_gui_input"]

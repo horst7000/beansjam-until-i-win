@@ -1,0 +1,47 @@
+[gd_scene load_steps=7 format=3 uid="uid://6cuv1prly5mv"]
+
+[ext_resource type="Texture2D" uid="uid://sk508wduwkum" path="res://assets/school/MinesweeperSchule-no-game.png" id="1_afkkl"]
+[ext_resource type="Script" uid="uid://coq2ptpj507ti" path="res://scenes/school.gd" id="1_oaecj"]
+[ext_resource type="Script" uid="uid://dn0xph2pnxmu7" path="res://scripts/hover_hitbox.gd" id="2_7cd4u"]
+[ext_resource type="Texture2D" uid="uid://cktuyu6i3teef" path="res://assets/school/countdown-1.png" id="2_vk1r2"]
+[ext_resource type="Texture2D" uid="uid://bicht8r7r1k8w" path="res://assets/school/countdown-0.png" id="3_7cd4u"]
+[ext_resource type="Texture2D" uid="uid://drn0fdfc6ij6n" path="res://assets/school/game-1.png" id="4_vk1r2"]
+
+[node name="School" type="Node2D"]
+script = ExtResource("1_oaecj")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("1_afkkl")
+centered = false
+
+[node name="NumberHitbox" type="ColorRect" parent="."]
+offset_left = 653.0
+offset_top = 570.0
+offset_right = 702.0
+offset_bottom = 622.0
+color = Color(1, 1, 1, 0)
+script = ExtResource("2_7cd4u")
+
+[node name="FieldHitbox" type="ColorRect" parent="."]
+offset_left = 590.0
+offset_top = 509.0
+offset_right = 639.0
+offset_bottom = 561.0
+color = Color(1, 1, 1, 0)
+script = ExtResource("2_7cd4u")
+
+[node name="BombsLeft1" type="Sprite2D" parent="."]
+position = Vector2(548, 446)
+texture = ExtResource("2_vk1r2")
+
+[node name="BombsLeft0" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(548, 446)
+texture = ExtResource("3_7cd4u")
+
+[node name="Minesweeper" type="Sprite2D" parent="."]
+position = Vector2(618, 594)
+texture = ExtResource("4_vk1r2")
+
+[connection signal="gui_input" from="NumberHitbox" to="." method="_on_number_hitbox_gui_input"]
+[connection signal="gui_input" from="FieldHitbox" to="." method="_on_field_hitbox_gui_input"]

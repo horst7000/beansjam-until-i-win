@@ -1,0 +1,109 @@
+[gd_scene load_steps=10 format=3 uid="uid://c2piwjgch18ei"]
+
+[ext_resource type="Script" uid="uid://2bxlu3q87ted" path="res://scenes/train.gd" id="1_fr42t"]
+[ext_resource type="Texture2D" uid="uid://cs0a40h8d5oet" path="res://assets/train/TicTacToeZugfahrt-ohne-lehne.png" id="2_xwl36"]
+[ext_resource type="Texture2D" uid="uid://cyrjcn2p023i3" path="res://assets/train/lehne-unten.png" id="3_flq6t"]
+[ext_resource type="Texture2D" uid="uid://btwy8dptln357" path="res://assets/train/lehne-oben.png" id="4_1caxn"]
+[ext_resource type="Texture2D" uid="uid://oiqtrgjokifg" path="res://assets/train/x.png" id="5_m4isg"]
+[ext_resource type="Script" uid="uid://dn0xph2pnxmu7" path="res://scripts/hover_hitbox.gd" id="6_g7hjf"]
+[ext_resource type="Texture2D" uid="uid://c85jfguwgxhad" path="res://assets/train/Mustard.png" id="7_flq6t"]
+[ext_resource type="Texture2D" uid="uid://c652og71t4yhx" path="res://assets/train/yellow_drop.png" id="8_1caxn"]
+[ext_resource type="Texture2D" uid="uid://j448ird4lfir" path="res://assets/beach/yellow-coin.png" id="9_1caxn"]
+
+[node name="Train" type="Node2D"]
+script = ExtResource("1_fr42t")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("2_xwl36")
+centered = false
+
+[node name="Lehne" type="Sprite2D" parent="."]
+position = Vector2(714, 348)
+texture = ExtResource("3_flq6t")
+
+[node name="LehneOben" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(685, 278)
+texture = ExtResource("4_1caxn")
+
+[node name="MarkerX1" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(332, 507)
+texture = ExtResource("5_m4isg")
+
+[node name="MarkerX2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(463, 359)
+texture = ExtResource("5_m4isg")
+
+[node name="MarkerX3" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(690, 281)
+rotation = 0.121414
+scale = Vector2(0.224999, 0.310811)
+texture = ExtResource("5_m4isg")
+
+[node name="MarkerHitbox" type="ColorRect" parent="."]
+offset_left = 306.0
+offset_top = 484.0
+offset_right = 356.0
+offset_bottom = 530.0
+color = Color(1, 1, 1, 0)
+script = ExtResource("6_g7hjf")
+
+[node name="MarkerHitbox2" type="ColorRect" parent="."]
+offset_left = 413.0
+offset_top = 296.0
+offset_right = 519.0
+offset_bottom = 405.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+script = ExtResource("6_g7hjf")
+
+[node name="MarkerHitbox3" type="ColorRect" parent="."]
+offset_left = 678.0
+offset_top = 268.0
+offset_right = 704.0
+offset_bottom = 292.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+script = ExtResource("6_g7hjf")
+
+[node name="Mustard" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(645, 482)
+texture = ExtResource("7_flq6t")
+
+[node name="MustardHitbox" type="ColorRect" parent="Mustard"]
+offset_left = -21.0
+offset_top = -20.0
+offset_right = 19.0
+offset_bottom = 20.0
+color = Color(1, 1, 1, 0)
+script = ExtResource("6_g7hjf")
+
+[node name="MustardTargetHitbox" type="ColorRect" parent="."]
+offset_left = 271.0
+offset_top = 406.0
+offset_right = 353.0
+offset_bottom = 502.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+script = ExtResource("6_g7hjf")
+
+[node name="YellowDrop" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(627, 533)
+texture = ExtResource("8_1caxn")
+
+[node name="YellowCoin" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(319, 450)
+rotation = -0.785398
+texture = ExtResource("9_1caxn")
+
+[connection signal="gui_input" from="MarkerHitbox" to="." method="_on_marker_hitbox_gui_input"]
+[connection signal="gui_input" from="MarkerHitbox2" to="." method="_on_marker_hitbox_2_gui_input"]
+[connection signal="gui_input" from="MarkerHitbox3" to="." method="_on_marker_hitbox_3_gui_input"]
+[connection signal="gui_input" from="Mustard/MustardHitbox" to="." method="_on_mustard_hitbox_gui_input"]
+[connection signal="gui_input" from="MustardTargetHitbox" to="." method="_on_mustard_target_hitbox_gui_input"]

@@ -1,0 +1,125 @@
+[gd_scene load_steps=11 format=3 uid="uid://b8o2cf4rx43ge"]
+
+[ext_resource type="Script" uid="uid://pd32sd3pvohv" path="res://scenes/desk.gd" id="1_sista"]
+[ext_resource type="Texture2D" uid="uid://dsts32tklau5" path="res://assets/desk/Schachbrettschreibtisch-3-pieces-less.png" id="2_y0kep"]
+[ext_resource type="Texture2D" uid="uid://ckj6f8u4kc03i" path="res://assets/desk/pawn.png" id="3_6cq47"]
+[ext_resource type="Script" uid="uid://dn0xph2pnxmu7" path="res://scripts/hover_hitbox.gd" id="4_ngqn4"]
+[ext_resource type="Texture2D" uid="uid://b4l2ksmygl5ph" path="res://assets/desk/queen.png" id="5_63boh"]
+[ext_resource type="Texture2D" uid="uid://bysnbfplqle5h" path="res://assets/desk/bishop.png" id="6_5dl07"]
+[ext_resource type="Texture2D" uid="uid://csp215c8qyi4t" path="res://assets/desk/Brief1.png" id="7_ngqn4"]
+[ext_resource type="Texture2D" uid="uid://bkcuw1bssk4hv" path="res://assets/desk/Brief2.png" id="8_63boh"]
+[ext_resource type="Texture2D" uid="uid://damfw58eoog51" path="res://assets/desk/Brief3.png" id="9_5dl07"]
+[ext_resource type="Script" uid="uid://xhqg4tq4qar1" path="res://scenes/letter.gd" id="9_63boh"]
+
+[node name="Desk" type="Node2D"]
+script = ExtResource("1_sista")
+final_pawn_position = Vector2(694, 309)
+final_queen_position = Vector2(712, 369)
+final_bishop_position = Vector2(594, 391)
+holding_offset = Vector2(0, -20)
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("2_y0kep")
+centered = false
+
+[node name="Pawn" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(723, 338)
+texture = ExtResource("3_6cq47")
+
+[node name="PawnHitbox" type="ColorRect" parent="Pawn"]
+offset_left = -13.0
+offset_top = -27.0
+offset_right = 13.0
+offset_bottom = 27.0
+color = Color(1, 1, 1, 0)
+script = ExtResource("4_ngqn4")
+
+[node name="Queen" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(787, 375)
+texture = ExtResource("5_63boh")
+
+[node name="QueenHitbox" type="ColorRect" parent="Queen"]
+offset_left = -12.0
+offset_top = -43.0
+offset_right = 14.0
+offset_bottom = 44.0
+color = Color(1, 1, 1, 0)
+script = ExtResource("4_ngqn4")
+
+[node name="Bishop" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(520, 389)
+texture = ExtResource("6_5dl07")
+
+[node name="BishopHitbox" type="ColorRect" parent="Bishop"]
+offset_left = -13.0
+offset_top = -35.0
+offset_right = 13.0
+offset_bottom = 35.0
+color = Color(1, 1, 1, 0)
+script = ExtResource("4_ngqn4")
+
+[node name="PawnDropHitbox" type="ColorRect" parent="."]
+offset_left = 660.0
+offset_top = 324.0
+offset_right = 708.0
+offset_bottom = 365.0
+rotation = -0.607131
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+script = ExtResource("4_ngqn4")
+
+[node name="QueenDropHitbox" type="ColorRect" parent="."]
+offset_left = 686.0
+offset_top = 401.0
+offset_right = 727.0
+offset_bottom = 479.0
+rotation = -0.802664
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+script = ExtResource("4_ngqn4")
+
+[node name="BishopDropHitbox" type="ColorRect" parent="."]
+offset_left = 565.0
+offset_top = 417.0
+offset_right = 606.0
+offset_bottom = 457.0
+rotation = -0.748756
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+script = ExtResource("4_ngqn4")
+
+[node name="Brief1" type="Sprite2D" parent="."]
+position = Vector2(249, 546)
+texture = ExtResource("7_ngqn4")
+
+[node name="Brief2" type="Sprite2D" parent="."]
+position = Vector2(305, 570)
+texture = ExtResource("8_63boh")
+script = ExtResource("9_63boh")
+target_x = 305
+
+[node name="BriefHitbox" type="ColorRect" parent="Brief2"]
+offset_left = -118.0
+offset_top = -31.0
+offset_right = 111.0
+offset_bottom = 84.0
+rotation = -0.1768
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+script = ExtResource("4_ngqn4")
+
+[node name="Brief3" type="Sprite2D" parent="."]
+position = Vector2(267, 584)
+texture = ExtResource("9_5dl07")
+
+[connection signal="gui_input" from="Pawn/PawnHitbox" to="." method="_on_pawn_hitbox_gui_input"]
+[connection signal="gui_input" from="Queen/QueenHitbox" to="." method="_on_queen_hitbox_gui_input"]
+[connection signal="gui_input" from="Bishop/BishopHitbox" to="." method="_on_bishop_hitbox_gui_input"]
+[connection signal="gui_input" from="PawnDropHitbox" to="." method="_on_pawn_drop_hitbox_gui_input"]
+[connection signal="gui_input" from="QueenDropHitbox" to="." method="_on_queen_drop_hitbox_gui_input"]
+[connection signal="gui_input" from="BishopDropHitbox" to="." method="_on_bishop_drop_hitbox_gui_input"]
+[connection signal="letter_finished" from="Brief2" to="." method="_on_brief_2_letter_finished"]
+[connection signal="gui_input" from="Brief2/BriefHitbox" to="Brief2" method="_on_brief_hitbox_gui_input"]
